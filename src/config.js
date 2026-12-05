@@ -2,8 +2,8 @@
 //  Edit everything about the business here.
 // ─────────────────────────────────────────────
 export const BUSINESS = {
-  name: 'Dilisena Home Care',
-  short: 'Dilisena',
+  name: 'Shiny Clean',
+  short: 'Shiny Clean',
   // ⚠️ Replace with your REAL number. International format, digits only (used for Call + WhatsApp buttons)
   phone: '94771234567',
   phoneDisplay: '077 123 4567',
@@ -12,7 +12,7 @@ export const BUSINESS = {
 }
 
 export const telLink = `tel:+${BUSINESS.phone}`
-export const waLink = (text = `Hi ${BUSINESS.short}! I'd like to book a home cleaning.`) =>
+export const waLink = (text = `Hi ${BUSINESS.short}! I'd like to book a cleaning.`) =>
   `https://wa.me/${BUSINESS.phone}?text=${encodeURIComponent(text)}`
 
 // Hero background photo.
@@ -22,12 +22,18 @@ const u = (w) => `https://images.unsplash.com/photo-1581578731548-c64695cc6952?a
 export const HERO_IMAGE = { small: u(800), large: u(1600) }
 
 export const SERVICES = [
-  'Full house cleaning',
-  'Deep cleaning',
-  'Kitchen cleaning',
-  'Bathroom cleaning',
-  'Sofa & carpet cleaning',
-  'Move-in / move-out cleaning',
+  {
+    title: 'Homes',
+    items: ['Full house cleaning', 'Deep cleaning', 'Kitchen & bathroom', 'Sofa & carpet', 'Move-in / move-out'],
+  },
+  {
+    title: 'Workplaces',
+    items: ['Offices', 'Shops & showrooms', 'Clinics & salons', 'Restaurants & cafés'],
+  },
+  {
+    title: 'After construction',
+    items: ['New buildings', 'After renovation', 'Dust, paint & cement removal', 'Ready-to-use handover'],
+  },
 ]
 
 export const AREAS = [

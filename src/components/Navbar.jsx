@@ -18,7 +18,7 @@ export default function Navbar() {
       <div className="container nav__inner">
         <Link to="/" className="logo" aria-label={`${BUSINESS.name} home`}>
           <span className="logo__mark" aria-hidden="true">✦</span>
-          <span>{BUSINESS.short}<small> Home Care</small></span>
+          <span>Shiny<small> Clean</small></span>
         </Link>
         <a href={telLink} className="btn btn--sm" aria-label="Call us"><PhoneIcon size={18} /> <span className="nav__num">{BUSINESS.phoneDisplay}</span></a>
       </div>

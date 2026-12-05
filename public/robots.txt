@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dilisena.lk/sitemap.xml
+Sitemap: https://shinycleanlk.vercel.app/sitemap.xml

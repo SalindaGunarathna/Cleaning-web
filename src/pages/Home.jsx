@@ -16,7 +16,7 @@ function useReveal() {
   }, [])
 }
 
-const WORDS = ['home', 'kitchen', 'bathroom', 'living room', 'bedroom']
+const WORDS = ['home', 'office', 'shop', 'new building', 'kitchen']
 
 const INFO = [
   [CalendarIcon, 'Saturday, Sunday', '& all public holidays'],
@@ -27,9 +27,9 @@ const INFO = [
 
 export default function Home() {
   useSeo({
-    title: `${BUSINESS.name} | Weekend Home Cleaning in Colombo`,
+    title: `${BUSINESS.name} | Home, Office & After-Construction Cleaning in Colombo`,
     description:
-      'Home cleaning in Colombo on weekends and public holidays. Reasonable charges. Call or WhatsApp to book.',
+      'Home, office and after-construction cleaning in Colombo on weekends and public holidays. Reasonable charges. Call or WhatsApp to book.',
     path: '/',
   })
   useReveal()
@@ -64,7 +64,7 @@ export default function Home() {
               A sparkling clean <span className="rotator" key={word}>{WORDS[word]}</span>
               <br />at a fair price.
             </h1>
-            <p className="hero__lead">Home cleaning across Colombo. Call us, tell us your home size, and get a price on the spot.</p>
+            <p className="hero__lead">Homes, offices and after-construction cleaning across Colombo. Call us, tell us the place size, and get a price on the spot.</p>
             <div className="hero__ctas">
               <a href={telLink} className="btn btn--call"><PhoneIcon /> Call {BUSINESS.phoneDisplay}</a>
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn--glass"><WaIcon /> WhatsApp</a>
@@ -97,13 +97,18 @@ export default function Home() {
             <p className="eyebrow">Our services</p>
             <h2>What we clean</h2>
           </div>
-          <ul className="services">
-            {SERVICES.map((s, i) => (
-              <li key={s} className="reveal" style={{ transitionDelay: `${i * 60}ms` }}>
-                <span className="services__check"><CheckIcon size={16} /></span>{s}
-              </li>
+          <div className="groups">
+            {SERVICES.map((g, i) => (
+              <div key={g.title} className="group reveal" style={{ transitionDelay: `${i * 90}ms` }}>
+                <h3>{g.title}</h3>
+                <ul>
+                  {g.items.map((s) => (
+                    <li key={s}><span className="services__check"><CheckIcon size={14} /></span>{s}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
@@ -126,6 +131,7 @@ export default function Home() {
         <div className="bubbles bubbles--soft" aria-hidden="true">{Array.from({ length: 6 }).map((_, i) => <span key={i} />)}</div>
         <div className="container reveal">
           <h2>Book your weekend clean</h2>
+          <p className="cta__sub">Homes · Offices · After construction</p>
           <p>One call is all it takes.</p>
           <a href={telLink} className="cta__phone"><PhoneIcon size={24} /> {BUSINESS.phoneDisplay}</a>
         </div>
